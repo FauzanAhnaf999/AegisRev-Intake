@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meneer Petat - Lezat dan Renyah!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.10.2/cdn.min.js" defer></script>
+    <style>
+        .hero-bg {
+            background: #6A0DAD;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-purple-900 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-lg font-bold">Meneer Petat</a>
+            <ul class="flex space-x-6">
+                <li><a href="#home" class="hover:underline">Home</a></li>
+                <li><a href="#contact" class="hover:underline">Contact</a></li>
+                <li><a href="#address" class="hover:underline">Find Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-bg text-white text-center py-10">
+        <img src="image.png" alt="Logo Meneer Petat" class="mx-auto w-32 h-32">
+        <h1 class="text-4xl font-bold mt-4">Meneer Petat</h1>
+        <p class="text-lg">Kelezatan Kentang Goreng Renyah & Lezat!</p>
+    </header>
+    
+    <section class="max-w-4xl mx-auto py-10 text-center">
+        <h2 class="text-2xl font-semibold text-purple-800">Kenapa Harus Meneer Petat?</h2>
+        <p class="mt-4 text-gray-700">Kami menyajikan kentang goreng berkualitas tinggi dengan berbagai varian rasa yang menggugah selera!</p>
+        <div class="flex justify-center mt-6 space-x-4">
+            <div class="bg-white p-6 rounded-lg shadow-md w-1/3">
+                <h3 class="text-lg font-bold text-yellow-500">Renyah & Gurih</h3>
+                <p class="text-gray-600 mt-2">Tekstur renyah dengan bumbu khas Meneer Petat.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md w-1/3">
+                <h3 class="text-lg font-bold text-yellow-500">Bahan Berkualitas</h3>
+                <p class="text-gray-600 mt-2">Kentang pilihan terbaik untuk rasa yang sempurna.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md w-1/3">
+                <h3 class="text-lg font-bold text-yellow-500">Varian Rasa</h3>
+                <p class="text-gray-600 mt-2">Tersedia berbagai rasa favorit semua orang!</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="max-w-4xl mx-auto py-10 text-center" x-data="{ active: 0, images: ['produk1.jpg', 'produk2.jpg', 'produk3.jpg'] }">
+        <h2 class="text-2xl font-semibold text-purple-800">Produk Kami</h2>
+        <div class="relative mt-6">
+            <img :src="images[active]" alt="Produk" class="w-full h-64 object-cover rounded-lg shadow-md">
+            <button @click="active = (active - 1 + images.length) % images.length" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-purple-800 text-white px-4 py-2 rounded-l-lg">&#10094;</button>
+            <button @click="active = (active + 1) % images.length" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-purple-800 text-white px-4 py-2 rounded-r-lg">&#10095;</button>
+        </div>
+    </section>
+    
+    <section id="contact" class="text-center py-10 bg-purple-800 text-white">
+        <h2 class="text-2xl font-semibold">Pesan Sekarang!</h2>
+        <p class="mt-4">Nikmati kelezatan Meneer Petat sekarang juga!</p>
+        <a href="#" class="mt-6 inline-block bg-yellow-400 text-purple-900 px-6 py-3 rounded-full font-bold hover:bg-yellow-500">Order Sekarang</a>
+    </section>
+    
+    <section id="address" class="text-center py-10 bg-gray-200">
+        <h2 class="text-2xl font-semibold text-purple-800">Find Us</h2>
+        <p class="mt-4 text-gray-700">Jalan Contoh No. 123, Kota Anda, Indonesia</p>
+        <div class="mt-6 bg-white p-6 rounded-lg shadow-md max-w-3xl mx-auto">
+            <h3 class="text-lg font-bold text-purple-800">Opening Hours</h3>
+            <p class="text-gray-700">Monday - Friday: 11:00 - 21:00</p>
+            <p class="text-gray-700">Saturday: 12:00 - 22:00</p>
+            <p class="text-gray-700">Sunday: 12:00 - 20:00</p>
+        </div>
+    </section>
+    
+    <footer class="text-center py-6 text-gray-600">
+        &copy; 2025 Meneer Petat. Semua Hak Dilindungi.
+    </footer>
+</body>
+</html>
