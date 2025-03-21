@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" />
   <style>
     :root {
-      --primary-color: #6a0dad;
+      --primary-color: #FF4F00;
       --secondary-color: #ffcc00;
       --text-color: #ffffff;
       --bg-color: #f9f5ff;
@@ -55,8 +55,8 @@
         header img {
           position: static;  /* Menghapus absolute */
           transform: none;
-          margin-bottom: 10px; /* Menjaga jarak logo ke teks */
-          width: 100px; /* Mengecilkan logo */
+          margin-bottom: 1px; /* Menjaga jarak logo ke teks */
+          width: 200px; /* Mengecilkan logo */
         }
   
         header h1 {
@@ -69,7 +69,7 @@
   
         nav a {
           display: block; /* Bikin menu navigasi jadi vertikal */
-          margin: 5px 0;
+          margin: 1px 0;
         }
     }
     section {
@@ -99,18 +99,25 @@
       text-align: center;
       padding: 1rem 0;
     }
+    section a{
+        text-decoration: none;
+        color: var(--primary-color);
+    }
+    section a:hover{
+        text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <header>
-    <img src="logo_meneer.png" alt="Meneer Petat Logo">
+    <img src="logo_meneer_rev2.png" alt="Meneer Petat Logo">
     <h1>Meneer Petat</h1>
     <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#location">Location</a>
-      <a href="#opening-hour">Opening Hour</a>
-      <a href="#contact">Contact</a>
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang Kami</a>
+      <a href="#location">Lokasi</a>
+      <a href="#opening-hour">Jam Buka</a>
+      <a href="#contact">Kontak</a>
     </nav>
   </header>
 
@@ -126,7 +133,7 @@
   </section>
 
   <section id="about">
-    <h2>About Us</h2>
+    <h2>Tentang Kami</h2>
     <p>Selamat datang di <strong>Meneer Petat</strong>, tempat di mana kentang segar diolah menjadi hidangan lezat dengan cita rasa khas! Kami adalah UMKM yang berkomitmen untuk menghadirkan camilan dan makanan berkualitas dengan bahan-bahan pilihan terbaik.</p>
     <p>Di Meneer Petat, kami menyajikan berbagai kreasi berbasis kentang yang siap memanjakan lidahmu:</p>
     <ul>
@@ -146,18 +153,18 @@
 
   <section id="opening-hour">
     <h2>Jam Buka</h2>
-    <p>Senin - Minggu : 16.00 - 21.00</p>
+    <p>Senin - Sabtu : 16.00 - 21.00</p>
     <p>Minggu         : Tutup</p>
   </section>
 
   <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: contact@meneerpetat.com | Phone: +62 815-1545-1973</p>
-    <p>WhatsApp: <a href="https://wa.me/6281515451973" target="_blank">Chat with us</a></p>
+    <h2>Hubungi Kami</h2>
+    <p>Instagram @meneer_petat | Phone: +62 815-1545-1973</p>
+    <p>WhatsApp: <a href="https://wa.me/6281515451973" target="_blank">Pesan Sekarang</a></p>
   </section>
 
   <footer>
-    <p>&copy; 2025 Meneer Petat. All Rights Reserved.</p>
+    <p>&copy; 2023 Meneer Petat. All Rights Reserved.</p>
   </footer>
 </body>
 </html>
