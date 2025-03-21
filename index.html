@@ -23,36 +23,43 @@
       background-color: var(--primary-color);
       color: var(--text-color);
       text-align: center;
-      padding: 2rem 0;
+      padding: 1.5rem 1rem;
       position: relative;
     }
     header h1 {
       font-family: 'Pacifico', cursive;
-      font-size: 3.5rem;
+      font-size: 2.5rem;
       margin: 0;
     }
     header img {
       position: absolute;
-      left: 20px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 120px;
+      width: 80px;
       height: auto;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 1rem 0;
     }
     nav a {
       color: var(--secondary-color);
       text-decoration: none;
-      margin: 0 1rem;
       font-weight: 600;
+      padding: 0.5rem 1rem;
+      background-color: var(--primary-color);
+      border-radius: 5px;
     }
     section {
-      padding: 4rem 10%;
-    }
-    .hero {
+      padding: 3rem 5%;
       text-align: center;
     }
     .hero h2 {
-      font-size: 2.5rem;
+      font-size: 2rem;
     }
     .collage {
       display: grid;
@@ -62,7 +69,7 @@
     }
     .collage img {
       width: 100%;
-      height: 150px;
+      height: auto;
       object-fit: cover;
       border-radius: 10px;
     }
@@ -71,6 +78,17 @@
       color: var(--text-color);
       text-align: center;
       padding: 1rem 0;
+    }
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      header img {
+        width: 60px;
+      }
+      section {
+        padding: 2rem 3%;
+      }
     }
   </style>
 </head>
@@ -100,35 +118,32 @@
 
   <section id="about">
     <h2>About Us</h2>
-    <p>Selamat datang di <strong>Meneer Petat</strong>, tempat di mana kentang segar diolah menjadi hidangan lezat dengan cita rasa khas! Kami adalah UMKM yang berkomitmen untuk menghadirkan camilan dan makanan berkualitas dengan bahan-bahan pilihan terbaik.
+    <p>Selamat datang di <strong>Meneer Petat</strong>, tempat di mana kentang segar diolah menjadi hidangan lezat dengan cita rasa khas! Kami adalah UMKM yang berkomitmen untuk menghadirkan camilan dan makanan berkualitas dengan bahan-bahan pilihan terbaik.</p>
     <p>Di Meneer Petat, kami menyajikan berbagai kreasi berbasis kentang yang siap memanjakan lidahmu:</p>
     <ul>
-        <li>🥔 Pétat Original – Kentang goreng klasik dengan tekstur renyah di luar dan lembut di dalam. </li>
-        <li>🥔 Shake Pétat  – Sensasi kentang goreng dengan bumbu tabur yang menggoyang selera.</li>
-        <li>🌯 Kebab – Perpaduan daging berbumbu khas dengan sayuran segar, dibalut dalam tortilla lembut.</li>
-        <li>🧀 Kapsalon – Sajian unik khas Belanda yang menggabungkan kentang goreng, daging, keju leleh, dan sayuran segar.</li>
-    </ul> 
-
-    <p>Kami percaya bahwa makanan bukan hanya tentang rasa, tetapi juga pengalaman. Setiap gigitan dari produk Meneer Petat membawa kelezatan yang tak terlupakan.</p>
-    <p>Nikmati camilan favoritmu dengan cita rasa terbaik dari Meneer Petat!</p>
-</p>
+      <li><strong>Pétat Original</strong> – Kentang goreng klasik dengan tekstur renyah di luar dan lembut di dalam.</li>
+      <li><strong>Shake Pétat</strong> – Sensasi kentang goreng dengan bumbu tabur yang menggoyang selera.</li>
+      <li><strong>Kebab</strong> – Perpaduan daging berbumbu khas dengan sayuran segar, dibalut dalam tortilla lembut.</li>
+      <li><strong>Kapsalon</strong> – Sajian unik khas Belanda yang menggabungkan kentang goreng, daging, keju leleh, dan sayuran segar.</li>
+    </ul>
   </section>
 
   <section id="location">
-    <h2>Our Location</h2>
+    <h2>Lokasi Kami</h2>
     <p>Visit us at: Jl Samanhudi no 87, Jasem, Bulusidokare, Sidoarjo.
         (sebelah timur RSU Jasem)</p>
   </section>
 
   <section id="opening-hour">
-    <h2>Opening Hours</h2>
-    <p>Senin - Sabtu : 16.00 - 21.00</p>
+    <h2>Jam Buka</h2>
+    <p>Senin - Sabtu: 16.00 - 21.00</p>
     <p>Minggu : Tutup</p>
   </section>
 
   <section id="contact">
-    <h2>Hubungi kami</h2>
-    <p>Email: contact@meneerpetat.com | Whatsapp: <a href="https://wa.me/6281515451973" target="_blank">Klik link ini </a>atau +62 815-1545-1973</p>
+    <h2>Contact Us</h2>
+    <p>Email: contact@meneerpetat.com | Phone: +62 815-1545-1973</p>
+    <p>WhatsApp: <a href="https://wa.me/6281515451973" target="_blank">Hubungi Kami</a></p>
   </section>
 
   <footer>
