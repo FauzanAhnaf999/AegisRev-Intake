@@ -1,170 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meneer Petat - Delicious Fries</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" />
-  <style>
-    :root {
-      --primary-color: #FF4F00;
-      --secondary-color: #ffcc00;
-      --text-color: #ffffff;
-      --bg-color: #f9f5ff;
-    }
-    body {
-      font-family: 'Quicksand', sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-color);
-      color: var(--primary-color);
-    }
-    header {
-      background-color: var(--primary-color);
-      color: var(--text-color);
-      text-align: center;
-      padding: 2rem 0;
-      position: relative;
-    }
-    header h1 {
-      font-family: 'Pacifico', cursive;
-      font-size: 3.5rem;
-      margin: 0;
-    }
-    header img {
-      position: absolute;
-      left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 120px;
-      height: auto;
-    }
-    nav a {
-      color: var(--secondary-color);
-      text-decoration: none;
-      margin: 0 1rem;
-      font-weight: 600;
-    }
-    @media (max-width: 730px) {
-        header {
-          flex-direction: column;  /* Logo & teks jadi vertikal */
-          align-items: center;
-          padding: 1.5rem;
-        }
-  
-        header img {
-          position: static;  /* Menghapus absolute */
-          transform: none;
-          margin-bottom: 1px; /* Menjaga jarak logo ke teks */
-          width: 200px; /* Mengecilkan logo */
-        }
-  
-        header h1 {
-          font-size: 2.5rem; /* Menyesuaikan ukuran teks */
-        }
-  
-        nav {
-          margin-top: 5px;
-        }
-  
-        nav a {
-          display: block; /* Bikin menu navigasi jadi vertikal */
-          margin: 1px 0;
-        }
-    }
-    section {
-      padding: 4rem 10%;
-    }
-    .hero {
-      text-align: center;
-    }
-    .hero h2 {
-      font-size: 2.5rem;
-    }
-    .collage {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 2rem;
-    }
-    .collage img {
-      width: 100%;
-      aspect-ratio: 1 / 1; /* Menjaga semua gambar memiliki rasio 1:1 */
-      object-fit: cover; /* Memastikan gambar tetap proporsional tanpa distorsi */
-      border-radius: 10px;
-    }
-    footer {
-      background-color: var(--primary-color);
-      color: var(--text-color);
-      text-align: center;
-      padding: 1rem 0;
-    }
-    section a{
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meneer Petat - Delicious Fries</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap"
+    />
+
+    <style>
+      :root {
+        --primary-color: #ff9500;
+        --secondary-color: #ffcc00;
+        --text-color: #ffffff;
+        --bg-color: #f9f5ff;
+      }
+      body {
+        background-color: #ffffff;
+        color: #333;
+      }
+      .about {
+        background-color: var(--primary-color);
+      }
+      .navbar {
+        background-color: #ffa500;
+      }
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .navbar-brand img {
+        width: 80px;
+      }
+      .navbar-brand span {
+        font-family: "Quicksand", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+      .navbar-nav .nav-link {
+        color: var(--text-color) !important;
+      }
+      .hero {
+        text-align: center;
+        padding: 4rem 10%;
+      }
+      h2 {
+        color: #d97706;
+      }
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      #gallery-section {
+        background-color: #f8f9fa;
+        padding: 50px 0;
+      }
+      footer {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        text-align: center;
+        padding: 1rem 0;
+      }
+      #gallery img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      #gallery img:hover {
+        transform: scale(1.05);
+      }
+      .gallery-item img {
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      section a {
         text-decoration: none;
-        color: var(--primary-color);
-    }
-    section a:hover{
+        color: black;
+      }
+      section a:hover {
         text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <img src="logo_meneer_rev2.png" alt="Meneer Petat Logo">
-    <h1>Meneer Petat</h1>
-    <nav>
-      <a href="#home">Beranda</a>
-      <a href="#about">Tentang Kami</a>
-      <a href="#location">Lokasi</a>
-      <a href="#opening-hour">Jam Buka</a>
-      <a href="#contact">Kontak</a>
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="logo_meneer.png" alt="Meneer Petat Logo" />
+          <span>Meneer Petat</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#location">Lokasi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#opening-hour">Jam Buka</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
-  </header>
 
-  <section id="home" class="hero">
-    <h2>Welcome to Meneer Petat!</h2>
-    <p>Freshly made, perfectly crispy – Only at Meneer Petat!</p>
-    <div class="collage">
-      <img src="kebab1.jpeg" alt="Fries 1">
-      <img src="kebab2.jpg" alt="Fries 2">
-      <img src="kebab3.jpg" alt="Fries 3">
-      <img src="kebab4.jpg" alt="Fries 4">
-    </div>
-  </section>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container text-center">
+        <h2>Welcome to Meneer Petat!</h2>
+        <p>Freshly made, perfectly crispy – Only at Meneer Petat!</p>
+      </div>
+    </section>
 
-  <section id="about">
-    <h2>Tentang Kami</h2>
-    <p>Selamat datang di <strong>Meneer Petat</strong>, tempat di mana kentang segar diolah menjadi hidangan lezat dengan cita rasa khas! Kami adalah UMKM yang berkomitmen untuk menghadirkan camilan dan makanan berkualitas dengan bahan-bahan pilihan terbaik.</p>
-    <p>Di Meneer Petat, kami menyajikan berbagai kreasi berbasis kentang yang siap memanjakan lidahmu:</p>
-    <ul>
-      <li><strong>🥔Pétat Original</strong> – Kentang goreng klasik dengan tekstur renyah di luar dan lembut di dalam.</li>
-      <li><strong>🥔Shake Pétat</strong> – Sensasi kentang goreng dengan bumbu tabur yang menggoyang selera.</li>
-      <li><strong>🌯Kebab</strong> – Perpaduan daging berbumbu khas dengan sayuran segar, dibalut dalam tortilla lembut.</li>
-      <li><strong>🧀Kapsalon</strong> – Sajian unik khas Belanda yang menggabungkan kentang goreng, daging, keju leleh, dan sayuran segar.</li>
-    </ul>
-    <p>Kami percaya bahwa makanan bukan hanya tentang rasa, tetapi juga pengalaman. Setiap gigitan dari produk Meneer Petat membawa kelezatan yang tak terlupakan.</p>
-    <p>Nikmati camilan favoritmu dengan cita rasa terbaik dari Meneer Petat!</p>
-  </section>
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5">
+      <div class="container text-center">
+        <h2>Galeri Menu Kami</h2>
+        <p class="mb-4">Lihat beberapa hidangan lezat kami!</p>
+        <div class="row g-3">
+          <div class="col-md-4 col-6">
+            <div class="gallery-item">
+              <img
+                src="kebab1.jpeg"
+                class="img-fluid rounded shadow-sm"
+                alt="Menu 1"
+              />
+            </div>
+          </div>
+          <div class="col-md-4 col-6">
+            <div class="gallery-item">
+              <img
+                src="kebab2.jpg"
+                class="img-fluid rounded shadow-sm"
+                alt="Menu 2"
+              />
+            </div>
+          </div>
+          <div class="col-md-4 col-6">
+            <div class="gallery-item">
+              <img
+                src="kebab3.jpg"
+                class="img-fluid rounded shadow-sm"
+                alt="Menu 3"
+              />
+            </div>
+          </div>
+          <div class="col-md-6 col-6">
+            <div class="gallery-item">
+              <img
+                src="kebab4.jpg"
+                class="img-fluid rounded shadow-sm"
+                alt="Menu 4"
+              />
+            </div>
+          </div>
+          <div class="col-md-6 col-6">
+            <div class="gallery-item">
+              <img
+                src="kebab5.png"
+                class="img-fluid rounded shadow-sm"
+                alt="Menu 5"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section id="location">
-    <h2>Lokasi Kami</h2>
-    <p>Jl Samanhudi no 87, Jasem, Bulusidokare, Sidoarjo. (sebelah timur RSU Jasem)</p>
-  </section>
+    <!-- About Section -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <h2 class="text-center">Tentang Kami</h2>
+        <p class="text-center">
+          Selamat datang di <strong>Meneer Petat</strong>, tempat di mana
+          kentang segar diolah menjadi hidangan lezat dengan cita rasa khas!
+          Kami adalah UMKM yang berkomitmen untuk menghadirkan camilan dan
+          makanan berkualitas dengan bahan-bahan pilihan terbaik.
+        </p>
+        <ul class="text-center list-unstyled">
+          <li>
+            🥔 <strong>Pétat Original</strong> – Kentang goreng klasik dengan
+            tekstur renyah di luar dan lembut di dalam.
+          </li>
+          <li>
+            🥔 <strong>Shake Pétat</strong> – Sensasi kentang goreng dengan
+            bumbu tabur yang menggoyang selera.
+          </li>
+          <li>
+            🌯 <strong>Kebab</strong> – Perpaduan daging berbumbu khas dengan
+            sayuran segar, dibalut dalam tortilla lembut.
+          </li>
+          <li>
+            🧀 <strong>Kapsalon</strong> – Sajian unik khas Belanda yang
+            menggabungkan kentang goreng, daging, keju leleh, dan sayuran segar.
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <section id="opening-hour">
-    <h2>Jam Buka</h2>
-    <p>Senin - Sabtu : 16.00 - 21.00</p>
-    <p>Minggu         : Tutup</p>
-  </section>
+    <!-- Location Section -->
+    <section id="location" class="py-5 bg-light">
+      <div class="container text-center">
+        <h2>Lokasi Kami</h2>
+        <p>
+          Jl Samanhudi no 87, Jasem, Bulusidokare, Sidoarjo. (sebelah timur RSU
+          Jasem)
+        </p>
+      </div>
+    </section>
 
-  <section id="contact">
-    <h2>Hubungi Kami</h2>
-    <p>Instagram @meneer_petat | Phone: +62 815-1545-1973</p>
-    <p>WhatsApp: <a href="https://wa.me/6281515451973" target="_blank">Pesan Sekarang</a></p>
-  </section>
+    <!-- Opening Hours Section -->
+    <section id="opening-hour" class="py-5">
+      <div class="container text-center">
+        <h2>Jam Buka</h2>
+        <p>Senin - Sabtu : 16.00 - 21.00</p>
+        <p>Minggu : Tutup</p>
+      </div>
+    </section>
 
-  <footer>
-    <p>&copy; 2023 Meneer Petat. All Rights Reserved.</p>
-  </footer>
-</body>
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+      <div class="container text-center">
+        <h2>Kontak</h2>
+        <p>
+          Instagram:
+          <a href="https://www.instagram.com/meneerpetat">@meneerpetat</a> |
+          Phone: +62 815-1545-1973
+        </p>
+        <p>
+          WhatsApp:
+          <a href="https://wa.me/6281515451973" target="_blank">Chat with us</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2023 Meneer Petat. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>
