@@ -1,0 +1,12 @@
+project_id = "replace-with-a-disposable-project-id"
+region     = "asia-southeast2"
+confirm_billable_resources = false
+image      = "asia-southeast2-docker.pkg.dev/replace-with-a-disposable-project-id/aegisrev/aegisrev-intake:demo"
+orderbridge_image = "asia-southeast2-docker.pkg.dev/replace-with-a-disposable-project-id/aegisrev/orderbridge-consumer:demo"
+# Keep these disabled until images, database users/schema, and secret versions exist.
+deploy_service                = false
+enable_orderbridge_subscriber = false
+enable_pubsub_publisher       = false
+# Set true only when an external CRM must reach the signed webhook endpoint.
+allow_unauthenticated = false
+# Cloud SQL and Cloud Run incur charges. Use a disposable project and destroy resources after the demo.

@@ -1,0 +1,64 @@
+name: AegisRev Intake CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: aegisrev
+          POSTGRES_PASSWORD: aegisrev
+          POSTGRES_DB: aegisrev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aegisrev -d aegisrev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://aegisrev:aegisrev@localhost:5432/aegisrev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run migrate
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: node --test adapters/reliability.test.mjs
+      - name: Parse schema and fixtures
+        run: node -e "const fs=require('node:fs'); for (const p of ['schemas/deal-won-event.schema.json', ...fs.readdirSync('examples').filter(x=>x.endsWith('.json')).map(x=>'examples/'+x)]) JSON.parse(fs.readFileSync(p,'utf8'));"
+
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        cloud: [gcp, aws]
+    defaults:
+      run:
+        working-directory: infra/${{ matrix.cloud }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate -no-color

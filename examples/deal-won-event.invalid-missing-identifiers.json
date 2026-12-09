@@ -1,0 +1,11 @@
+{
+  "eventType": "deal.won",
+  "schemaVersion": "1.0",
+  "source": "mock-crm",
+  "occurredAt": "2026-01-15T10:00:00Z",
+  "correlationId": "corr_demo_003",
+  "data": {
+    "currency": "EUR",
+    "amountMinor": 125000
+  }
+}

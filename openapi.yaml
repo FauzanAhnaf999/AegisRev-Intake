@@ -1,0 +1,208 @@
+openapi: 3.1.0
+info:
+  title: AegisRev CRM Webhook API
+  version: 1.0.0
+  description: >-
+    Proposed contract for accepting canonical deal-won events. A 202 response means the event was durably accepted for processing, not that
+    provisioning or payment has completed. Provider signature verification and
+    event validation happen before the durable transaction.
+servers:
+  - url: http://127.0.0.1:3001
+    description: Local demo service
+paths:
+  /v1/webhooks/crm/deals-won:
+    post:
+      operationId: acceptDealWonEvent
+      summary: Accept a CRM deal-won event
+      description: >-
+        Authenticate the provider request, validate its canonical payload, then
+        atomically persist the order, idempotency result and outbox record.
+        The publisher and downstream consumer are at-least-once and must
+        deduplicate by event ID. Never use correlationId as authentication.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/deal-won-event.schema.json'
+            examples:
+              valid:
+                $ref: './examples/deal-won-event.valid.json'
+      responses:
+        '202':
+          description: Event durably accepted and queued for asynchronous processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptedOperation'
+        '200':
+          description: Identical event replay; returns the original operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayedOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: Idempotency key was already used with a different canonical payload.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          description: Request body exceeds the configured size limit.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '415':
+          description: Request Content-Type is not application/json with optional UTF-8 charset.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Durable acceptance could not be committed; retry using the same key.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/operations/{operationId}:
+    get:
+      operationId: getOperationStatus
+      summary: Read processing status
+      security:
+        - OperationsBearer: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Current processing state of the accepted event.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          description: Status storage is temporarily unavailable.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  securitySchemes:
+    OperationsBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque token
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Normalized `<source>:<eventId>`; scope is the authenticated provider.
+      schema:
+        type: string
+        minLength: 3
+        maxLength: 257
+        pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}:[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$'
+      example: mock-crm:evt_demo_001
+    WebhookTimestamp:
+      name: X-Webhook-Timestamp
+      in: header
+      required: true
+      description: Ten-digit Unix timestamp in seconds used for signature freshness checks.
+      schema:
+        type: string
+        pattern: '^[0-9]{10}$'
+    WebhookSignature:
+      name: X-Webhook-Signature
+      in: header
+      required: true
+      description: Provider-specific signature over timestamp and raw request body; algorithm is adapter-specific.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 512
+  schemas:
+    AcceptedOperation:
+      type: object
+      additionalProperties: false
+      required: [operationId, eventId, status, replayed]
+      properties:
+        operationId: { type: string, minLength: 1 }
+        eventId: { type: string, minLength: 1 }
+        status: { const: ACCEPTED }
+        replayed: { const: false }
+    ReplayedOperation:
+      type: object
+      additionalProperties: false
+      required: [operationId, eventId, status, replayed]
+      properties:
+        operationId: { type: string, minLength: 1 }
+        eventId: { type: string, minLength: 1 }
+        status: { const: ACCEPTED }
+        replayed: { const: true }
+    OperationStatus:
+      type: object
+      additionalProperties: false
+      required: [operationId, eventId, status, updatedAt]
+      properties:
+        operationId: { type: string, minLength: 1 }
+        eventId: { type: string, minLength: 1 }
+        status:
+          enum: [ACCEPTED, PROCESSING, NEEDS_ATTENTION, COMPLETED]
+        updatedAt: { type: string, format: date-time }
+        failureCode: { type: string, minLength: 1 }
+    Problem:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        detail: { type: string }
+        correlationId: { type: string }
+  responses:
+    BadRequest:
+      description: Payload failed schema or business validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Signature is missing, invalid or outside the accepted timestamp window.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Operation does not exist or is not visible to this caller.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'

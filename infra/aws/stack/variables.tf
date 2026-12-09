@@ -1,0 +1,9 @@
+variable "region" { type = string }
+variable "deploy_services" { type = bool }
+variable "aegisrev_image" { type = string }
+variable "orderbridge_image" { type = string }
+variable "alb_certificate_arn" { type = string }
+variable "db_instance_class" { type = string }
+variable "db_multi_az" { type = bool }
+variable "db_deletion_protection" { type = bool }
+variable "service_desired_count" { type = number }

@@ -1,0 +1,10 @@
+enable_stack              = false
+deploy_services           = false
+region                    = "ap-southeast-1"
+db_instance_class         = "db.t4g.micro"
+db_multi_az               = false
+db_deletion_protection    = true
+service_desired_count     = 1
+aegisrev_image            = ""
+orderbridge_image         = ""
+alb_certificate_arn       = ""
